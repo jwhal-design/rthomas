@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSS THOMAS — CLASSIFIED BIBLIOGRAPHY</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Share+Tech+Mono&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
+
+  :root {
+    --paper: #e8dfc8;
+    --paper-dark: #d4c9a8;
+    --ink: #1a1208;
+    --ink-faded: #3d2f1a;
+    --red: #8b1a1a;
+    --red-stamp: #a01515;
+    --green: #1a4a1a;
+    --olive: #4a4a1a;
+    --border: #5a4a2a;
+    --highlight: #c8b87a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a2018;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 12px;
+  }
+
+  .document {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--paper);
+    background-image: 
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #e8dfc8 0%, #e2d9be 50%, #e8dfc8 100%);
+    border: 2px solid var(--border);
+    box-shadow: 
+      4px 4px 0 #1a1208,
+      8px 8px 0 rgba(0,0,0,0.3),
+      0 0 40px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .document::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--red) 0, var(--red) 20px, transparent 20px, transparent 24px);
+  }
+  .document::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--red) 0, var(--red) 20px, transparent 20px, transparent 24px);
+  }
+
+  .header {
+    padding: 20px 20px 10px;
+    border-bottom: 3px double var(--border);
+    text-align: center;
+    position: relative;
+  }
+
+  .classification-banner {
+    font-family: 'Special Elite', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--red);
+    border: 2px solid var(--red);
+    display: inline-block;
+    padding: 3px 12px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .doc-title {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(18px, 5vw, 28px);
+    letter-spacing: 2px;
+    color: var(--ink);
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .doc-subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-faded);
+    letter-spacing: 3px;
+    margin-top: 6px;
+  }
+
+  .doc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 12px;
+    font-size: 10px;
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--ink-faded);
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stamp {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(22px, 6vw, 34px);
+    color: var(--red-stamp);
+    border: 4px solid var(--red-stamp);
+    padding: 4px 10px;
+    transform: rotate(-8deg);
+    opacity: 0.55;
+    display: inline-block;
+    letter-spacing: 2px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .legend {
+    display: flex;
+    gap: 14px;
+    padding: 10px 20px;
+    background: var(--paper-dark);
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+    font-family: 'Share Tech Mono', monospace;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .legend span { display: flex; align-items: center; gap: 5px; color: var(--ink-faded); }
+
+  .progress-bar-wrap {
+    padding: 8px 20px;
+    background: var(--paper-dark);
+    border-bottom: 2px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-faded);
+  }
+
+  .progress-track {
+    margin-top: 5px;
+    height: 8px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: repeating-linear-gradient(
+      90deg, var(--green) 0, var(--green) 8px, transparent 8px, transparent 10px
+    );
+    transition: width 0.4s ease;
+  }
+
+  .progress-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3px;
+  }
+
+  .novel-list {
+    padding: 0;
+  }
+
+  .decade-header {
+    font-family: 'Special Elite', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--paper);
+    background: var(--ink);
+    padding: 5px 20px;
+    text-transform: uppercase;
+    border-top: 2px solid var(--border);
+  }
+
+  .novel-entry {
+    border-bottom: 1px solid var(--border);
+    background: var(--paper);
+    transition: background 0.15s;
+  }
+
+  .novel-entry.is-read {
+    background: rgba(26, 74, 26, 0.06);
+  }
+
+  .novel-row {
+    display: grid;
+    grid-template-columns: 40px 32px 32px 1fr;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    cursor: default;
+  }
+
+  .col-year {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--ink-faded);
+    padding: 12px 4px 12px 10px;
+    border-right: 1px solid var(--border);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .col-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 4px;
+    border-right: 1px dashed var(--border);
+  }
+
+  .check-box {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--green);
+    transition: all 0.1s;
+    flex-shrink: 0;
+    background: transparent;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .check-box:hover { border-color: var(--green); background: rgba(26,74,26,0.1); }
+  .check-box.owned-box { color: var(--olive); }
+  .check-box.owned-box:hover { border-color: var(--olive); background: rgba(74,74,26,0.1); }
+
+  .col-info {
+    padding: 10px 12px;
+  }
+
+  .novel-title {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(13px, 3.5vw, 16px);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    line-height: 1.3;
+    display: block;
+  }
+
+  .novel-title:hover {
+    text-decoration: underline;
+    color: var(--red);
+  }
+
+  .novel-byline {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 3px;
+  }
+
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 1px 5px;
+    border: 1px solid;
+  }
+
+  .tag-alias {
+    border-color: var(--olive);
+    color: var(--olive);
+  }
+
+  .tag-avail {
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .tag-avail.scarce {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .tag-avail.moderate {
+    border-color: var(--olive);
+    color: var(--olive);
+  }
+
+  .avail-note {
+    font-size: 9px;
+    color: var(--ink-faded);
+    font-family: 'Share Tech Mono', monospace;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,8,3,0.85);
+    z-index: 100;
+    padding: 16px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+
+  .modal {
+    background: var(--paper);
+    max-width: 600px;
+    width: 100%;
+    margin: auto;
+    border: 2px solid var(--border);
+    box-shadow: 6px 6px 0 var(--ink), 0 0 60px rgba(0,0,0,0.6);
+    position: relative;
+    padding: 0;
+  }
+
+  .modal-header {
+    background: var(--ink);
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .modal-title-block {}
+
+  .modal-file-ref {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: #8a7a5a;
+    letter-spacing: 2px;
+  }
+
+  .modal-title {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(16px, 4vw, 22px);
+    color: var(--paper);
+    line-height: 1.2;
+    margin-top: 4px;
+  }
+
+  .modal-year-alias {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: #8a7a5a;
+    margin-top: 4px;
+  }
+
+  .modal-close {
+    background: none;
+    border: 2px solid #8a7a5a;
+    color: #8a7a5a;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.1s;
+  }
+
+  .modal-close:hover { border-color: var(--paper); color: var(--paper); }
+
+  .modal-body {
+    padding: 18px 18px;
+  }
+
+  .modal-section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+  }
+
+  .modal-summary {
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  .modal-avail {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faded);
+    line-height: 1.6;
+    padding: 10px;
+    border: 1px solid var(--border);
+    background: var(--paper-dark);
+  }
+
+  .modal-redacted {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--ink);
+    letter-spacing: 0;
+    user-select: none;
+  }
+
+  .footnote {
+    text-align: center;
+    padding: 14px 20px 18px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--ink-faded);
+    letter-spacing: 2px;
+    border-top: 2px double var(--border);
+  }
+
+  @media (max-width: 400px) {
+    .col-year { font-size: 8px; padding: 10px 2px 10px 6px; }
+    .col-info { padding: 8px 8px; }
+    .novel-title { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="document">
+
+  <div class="header">
+    <div class="classification-banner">TOP SECRET — EYES ONLY</div>
+    <div class="doc-title">ROSS THOMAS<br>Complete Dossier</div>
+    <div class="doc-subtitle">BIBLIOGRAPHIC INTELLIGENCE FILE // ALL KNOWN PUBLICATIONS</div>
+    <div class="doc-meta">
+      <div>FILE NO: RT-1926/1995<br>PREPARED: LITERARY OPERATIONS DIV.</div>
+      <div class="stamp">CLASSIFIED</div>
+      <div>DISTRIBUTION: NEED TO KNOW<br>REVIEW DATE: ONGOING</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span>☑ = READ</span>
+    <span>◈ = OWNED</span>
+    <span>
+      <span class="tag tag-avail">PRINT</span> = In Print
+    </span>
+    <span>
+      <span class="tag tag-avail moderate">OOP</span> = Out of Print
+    </span>
+    <span>
+      <span class="tag tag-avail scarce">SCARCE</span> = Rare/Costly
+    </span>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div>OPERATIONAL STATUS: <span id="progress-text">0 of 18 titles read</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="progress-stats">
+      <span id="owned-text">0 owned</span>
+      <span id="pct-text">0% complete</span>
+    </div>
+  </div>
+
+  <div class="novel-list" id="novel-list">
+    <!-- Injected by JS -->
+  </div>
+
+  <div class="footnote">
+    ROSS THOMAS (1926–1995) // RECIPIENT: EDGAR AWARD 1967 & 1985 // HANDLE WITH EXTREME CARE<br>
+    THIS DOCUMENT SELF-DESTRUCTS UPON COMPLETION OF READING LIST
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title-block">
+        <div class="modal-file-ref" id="modal-ref">FILE REF —</div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-year-alias" id="modal-meta"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section-label">SYNOPSIS — COMPARTMENTED</div>
+      <div class="modal-summary" id="modal-summary"></div>
+      <div class="modal-section-label">AVAILABILITY & ACQUISITION NOTES</div>
+      <div class="modal-avail" id="modal-avail"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const novels = [
+  {
+    year: 1966,
+    title: "The Cold War Swap",
+    alias: "Published as by Oliver Bleeck: No",
+    penname: null,
+    avail: "print",
+    availNote: "Reissued by St. Martin's Minotaur; ebook available. Winner: Edgar Award for Best First Novel.",
+    summary: "Mac McCorkle and Mike Padillo, co-owners of a Bonn bar called Mac's Place, are unwillingly recruited to arrange a Cold War spy exchange—one American agent for two East German ones. Thomas's debut is crisp, cynical, and instantly assured, establishing the McCorkle-Padillo duo and the moral gray zones they'd inhabit for years. The tradecraft feels lived-in. The dialogue is surgical. The cynicism is earned.",
+    rarity: "common"
+  },
+  {
+    year: 1967,
+    title: "Cast a Yellow Shadow",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print in hardcover; paperback editions findable secondhand for $5–20. No current ebook.",
+    summary: "McCorkle's wife is kidnapped by South African agents who want Padillo to assassinate their country's prime minister. The geopolitics are deliberately squalid—apartheid-era South Africa rendered without flinching—and Thomas uses the plot to examine what loyalty costs when the bill comes due unexpectedly. The moral accounting is meticulous.",
+    rarity: "moderate"
+  },
+  {
+    year: 1968,
+    title: "The Seersucker Whipsaw",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Secondhand copies widely available; $5–15. A standalone; no ebook edition.",
+    summary: "Two American political consultants—a veteran and his younger partner—are hired to run an election campaign in a newly independent West African nation. Thomas draws on his real-world experience as a PR man and political operative; the portrait of manufactured democracy is both darkly funny and depressingly prescient. One of the sharpest political satires of its decade.",
+    rarity: "moderate"
+  },
+  {
+    year: 1969,
+    title: "The Singapore Wink",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Secondhand copies available; $8–20. Standalone novel.",
+    summary: "An ex-Hollywood stuntman is hired to find a man he thought he'd killed years ago in Singapore. The trail leads through layers of blackmail, corruption, and Cold War intrigue. Thomas uses the mechanics of the film industry as a lens on performance and self-invention—everyone here is running a con, including the narrator on himself.",
+    rarity: "moderate"
+  },
+  {
+    year: 1970,
+    title: "The Backup Men",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Secondhand copies available $5–15. Third McCorkle-Padillo novel.",
+    summary: "McCorkle and Padillo's third outing, dragged back into the world of freelance espionage when a visiting prince requires protection during a Washington D.C. trip. Thomas is at his most laconic here—the action is almost incidental to the atmosphere of weary professionals doing distasteful work efficiently. The city itself becomes a character.",
+    rarity: "moderate"
+  },
+  {
+    year: 1971,
+    title: "Missionary Stew",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Scarcer than earlier titles; expect $15–40 for clean copies.",
+    summary: "A burned-out journalist returns from covering an unnamed African country's horrors to find himself entangled in a murky Washington conspiracy involving missionaries, black-ops money, and the kind of cynical do-gooding that passes for foreign policy. Thomas at his most overtly political—and most genuinely angry.",
+    rarity: "scarce"
+  },
+  {
+    year: 1972,
+    title: "The Fools in Town Are on Our Side",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Considered among his best; clean copies fetch $20–60. Worth hunting.",
+    summary: "A disgraced former CIA agent is hired to corrupt a small Texas city—deliberately, methodically, and completely—as an experiment to expose civic rot. Thomas's most ambitious novel: part noir, part political philosophy, part meditation on American venality. Brilliantly plotted and genuinely unsettling. One of the great American crime novels of the 1970s.",
+    rarity: "scarce"
+  },
+  {
+    year: 1973,
+    title: "The Porkchoppers",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Moderately scarce; $15–35 for good copies. No ebook.",
+    summary: "Set entirely within a union election—brutal, corrupt, and surprisingly thrilling—this novel follows the machinations around a Teamsters-style organization presidency. Thomas had deep knowledge of labor politics (his father was a union man) and it shows: the insider texture is extraordinary. Comedy and menace in precise measure.",
+    rarity: "scarce"
+  },
+  {
+    year: 1974,
+    title: "If You Can See Me, You Can Kill Me",
+    alias: "Written as: Oliver Bleeck",
+    penname: "Oliver Bleeck",
+    avail: "oop",
+    availNote: "Bleeck/Philip St. Ives series. Out of print; secondhand $8–20. First of the St. Ives novels Thomas published under his pseudonym.",
+    summary: "Philip St. Ives is a professional 'go-between'—a man paid to arrange ransom deliveries and negotiate with thieves on behalf of victims who'd rather not involve the police. In this entry, he's hired to recover a stolen manuscript. The series is lighter in tone than the Thomas novels proper, almost procedural—but the wit is unmistakably his.",
+    rarity: "moderate"
+  },
+  {
+    year: 1974,
+    title: "The Highbinders",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Scarcer than average; $20–50. Features Artie Wu and Quincy Durant first appearance.",
+    summary: "Introducing Artie Wu—half-Chinese, half-Irish, magnificently self-invented—and his partner Quincy Durant, two operators who make their living in the gray spaces between legitimate and criminal. Their first outing involves a missing California politico and a Chinatown power struggle. The Wu-Durant partnership is among the most purely enjoyable in American crime fiction.",
+    rarity: "scarce"
+  },
+  {
+    year: 1975,
+    title: "The Money Harvest",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Secondhand copies $10–25. Standalone.",
+    summary: "An investigation into a murdered commodities trader leads into the labyrinthine world of agricultural futures manipulation and Washington corruption. Thomas renders the financial arcana lucidly without condescending—and finds the human greed underneath the abstraction. A procedural thriller that doubles as a genuine critique of commodity speculation.",
+    rarity: "moderate"
+  },
+  {
+    year: 1976,
+    title: "Yellow-Dog Contract",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Secondhand $10–30. Labor union setting; companion piece in spirit to The Porkchoppers.",
+    summary: "A political PR man is hired to find the missing head of a major union—a man who has simply vanished without explanation. Thomas returns to the labor world he loves, and the novel operates as a kind of elegy for the idealism of the labor movement, now rotted from within by money and cynicism. Melancholic and beautifully constructed.",
+    rarity: "moderate"
+  },
+  {
+    year: 1978,
+    title: "The Eighth Dwarf",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Harder to find; $15–45. Postwar Germany setting.",
+    summary: "Set in the chaos of postwar Berlin, 1946—a time Thomas clearly relishes for its moral ambiguity—the novel follows an intricate plot involving a dwarfish impersonator, a possible Nazi war criminal, and the scramble for intelligence assets among the occupying powers. Dense, atmospheric, and genuinely strange. His most baroque construction.",
+    rarity: "scarce"
+  },
+  {
+    year: 1979,
+    title: "The Mordida Man",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Secondhand $10–30. Standalone.",
+    summary: "A Washington fixer is sent to ransom the President's brother from Mexican kidnappers—but the CIA has its own agenda for the situation. Thomas dissects the overlap between diplomacy, organized crime, and political self-interest with characteristic precision. The title refers to the Mexican concept of the bribe as systemic lubricant.",
+    rarity: "moderate"
+  },
+  {
+    year: 1980,
+    title: "Chinaman's Chance",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print; secondhand $10–25. Second Artie Wu / Quincy Durant novel.",
+    summary: "Wu and Durant are back, this time hired by a California politician's family to find his kidnapped daughter, leading them into the overlapping worlds of organized crime, casino money, and legitimate politics. Thomas handles the Wu-Durant chemistry with evident pleasure; the novel is looser and sunnier than his standalone work, but the machinery beneath is as tight as ever.",
+    rarity: "moderate"
+  },
+  {
+    year: 1981,
+    title: "The Fourth Durango",
+    alias: null,
+    penname: null,
+    avail: "print",
+    availNote: "In print via Mysterious Press/Open Road ebook editions. One of the more accessible later titles.",
+    summary: "A disgraced judge and the lawyer defending him go into hiding in a small California border town called Durango, where they discover the previous three men who'd borne that name in the town's history each met violent ends. A late-career Thomas that's almost elegiac—quieter, more character-driven, and quietly devastating.",
+    rarity: "common"
+  },
+  {
+    year: 1984,
+    title: "Out on the Rim",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Third and final Wu-Durant novel; secondhand $10–30.",
+    summary: "Wu and Durant's final adventure sends them to the Philippines to deliver ransom money to a Communist insurgent group—on behalf of the CIA, naturally, which has its own reasons for the transaction. The backdrop is Marcos-era Philippines; the atmosphere is sweltering and corrupt. A fitting if melancholic close to the partnership.",
+    rarity: "moderate"
+  },
+  {
+    year: 1985,
+    title: "Briarpatch",
+    alias: null,
+    penname: null,
+    avail: "print",
+    availNote: "In print; ebook available. WINNER: Edgar Award for Best Novel 1985. Most widely available of his later works.",
+    summary: "A Senate investigator returns to his Southwestern hometown when his police detective sister is killed by a car bomb. What looks like a simple act of municipal corruption opens into a vast, spiraling conspiracy involving land deals, the mob, and thirty years of accumulated civic rot. Thomas's second Edgar-winner is his most emotionally direct work—the grief is real, and it sharpens everything.",
+    rarity: "common"
+  },
+  {
+    year: 1988,
+    title: "The Knife and Gun Club",
+    alias: null,
+    penname: null,
+    avail: "scarce",
+    availNote: "SCARCE. Never widely distributed; published in limited UK edition. Expect $40–150+ for copies. No ebook. His rarest title; a genuine collector's piece.",
+    summary: "Set in an urban emergency room—Thomas spent time observing one for research—this novel follows the doctors, staff, and parade of victims who pass through over the course of a single violent night. A departure in setting but not in sensibility: the politics of the hospital, the class dynamics of who survives and who doesn't, are rendered with his usual cold precision.",
+    rarity: "scarce"
+  },
+  {
+    year: 1990,
+    title: "Voodoo, Ltd.",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Secondhand $10–25. Features recurring characters Edd 'Twodees' Partain and Georgia Blue.",
+    summary: "Hollywood, psychic fraud, and a missing actress: Thomas uses the Los Angeles entertainment industry as his theater of moral dissolution, following two operatives hired to locate a woman who has vanished into the world of New Age mysticism and genuine criminal danger. Wry, deft, and pleasingly cynical about the industry.",
+    rarity: "moderate"
+  },
+  {
+    year: 1992,
+    title: "The Backup Men",
+    alias: "NOTE: See also 1970 entry — different book.",
+    penname: null,
+    avail: "oop",
+    availNote: "Dewey Decimal note: Twilight at Mac's Place (1990) sometimes miscatalogued. See Twilight at Mac's Place below.",
+    summary: "",
+    rarity: "moderate",
+    hidden: true
+  },
+  {
+    year: 1990,
+    title: "Twilight at Mac's Place",
+    alias: null,
+    penname: null,
+    avail: "oop",
+    availNote: "Out of print. Fourth and final McCorkle-Padillo novel. Secondhand $10–30.",
+    summary: "Padillo is dead—or is he? Mac McCorkle's son arrives to claim his father's estate and uncover the truth about a mysterious manuscript Padillo left behind. Thomas uses the reunion structure to reflect on age, loyalty, and the end of a certain kind of Cold War romanticism. A valedictory novel, quietly heartbreaking.",
+    rarity: "moderate"
+  },
+  {
+    year: 1994,
+    title: "Ah, Treachery!",
+    alias: null,
+    penname: null,
+    avail: "print",
+    availNote: "In print; ebook available. His penultimate novel and one of his most acclaimed late works.",
+    summary: "A retired Army covert-operations specialist is hired by a Washington political fundraiser to investigate who's blackmailing her. The world of post-Cold War political money—PACs, influence peddlers, and the mercenary class that serves them—is rendered with furious clarity. Thomas's anger at what America had become is barely contained, and it electrifies the prose.",
+    rarity: "common"
+  }
+];
+
+// Filter hidden
+const displayNovels = novels.filter(n => !n.hidden);
+
+// Load state
+let state = {};
+try { state = JSON.parse(localStorage.getItem('rt-state') || '{}'); } catch(e) {}
+
+function saveState() {
+  try { localStorage.setItem('rt-state', JSON.stringify(state)); } catch(e) {}
+}
+
+function getKey(i) { return `novel-${i}`; }
+
+function updateProgress() {
+  const total = displayNovels.length;
+  const read = displayNovels.filter((_, i) => state[getKey(i)]?.read).length;
+  const owned = displayNovels.filter((_, i) => state[getKey(i)]?.owned).length;
+  const pct = Math.round((read / total) * 100);
+  document.getElementById('progress-text').textContent = `${read} of ${total} titles read`;
+  document.getElementById('owned-text').textContent = `${owned} owned`;
+  document.getElementById('pct-text').textContent = `${pct}% complete`;
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function toggleRead(i) {
+  if (!state[getKey(i)]) state[getKey(i)] = {};
+  state[getKey(i)].read = !state[getKey(i)].read;
+  saveState();
+  const entry = document.querySelector(`.novel-entry[data-idx="${i}"]`);
+  const box = document.querySelector(`.read-box[data-idx="${i}"]`);
+  box.textContent = state[getKey(i)].read ? '☑' : '';
+  entry.classList.toggle('is-read', !!state[getKey(i)].read);
+  updateProgress();
+}
+
+function toggleOwned(i) {
+  if (!state[getKey(i)]) state[getKey(i)] = {};
+  state[getKey(i)].owned = !state[getKey(i)].owned;
+  saveState();
+  const box = document.querySelector(`.owned-box[data-idx="${i}"]`);
+  box.textContent = state[getKey(i)].owned ? '◈' : '';
+  updateProgress();
+}
+
+function openModal(i) {
+  const n = displayNovels[i];
+  document.getElementById('modal-ref').textContent = `FILE REF: RT-${n.year}-${String(i+1).padStart(3,'0')}`;
+  document.getElementById('modal-title').textContent = n.title;
+  document.getElementById('modal-meta').textContent = n.year + (n.penname ? ` // AS: ${n.penname.toUpperCase()}` : ' // AS: ROSS THOMAS');
+  document.getElementById('modal-summary').textContent = n.summary;
+  document.getElementById('modal-avail').textContent = n.availNote;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+function render() {
+  const list = document.getElementById('novel-list');
+  let html = '';
+  let lastDecade = null;
+
+  displayNovels.forEach((n, i) => {
+    const decade = Math.floor(n.year / 10) * 10;
+    if (decade !== lastDecade) {
+      html += `<div class="decade-header">// ${decade}s //</div>`;
+      lastDecade = decade;
+    }
+
+    const isRead = state[getKey(i)]?.read;
+    const isOwned = state[getKey(i)]?.owned;
+
+    let availClass = 'tag-avail';
+    let availLabel = 'IN PRINT';
+    if (n.avail === 'oop') { availClass = 'tag-avail moderate'; availLabel = 'OOP'; }
+    if (n.avail === 'scarce') { availClass = 'tag-avail scarce'; availLabel = 'SCARCE'; }
+
+    html += `
+    <div class="novel-entry ${isRead ? 'is-read' : ''}" data-idx="${i}">
+      <div class="novel-row">
+        <div class="col-year">${n.year}</div>
+        <div class="col-check">
+          <div class="check-box read-box" data-idx="${i}" onclick="toggleRead(${i})" title="Mark as read">${isRead ? '☑' : ''}</div>
+        </div>
+        <div class="col-check">
+          <div class="check-box owned-box" data-idx="${i}" onclick="toggleOwned(${i})" title="Mark as owned">${isOwned ? '◈' : ''}</div>
+        </div>
+        <div class="col-info">
+          <span class="novel-title" onclick="openModal(${i})">${n.title}</span>
+          <div class="novel-byline">
+            ${n.penname ? `<span class="tag tag-alias">AS: ${n.penname.toUpperCase()}</span>` : ''}
+            <span class="tag ${availClass}">${availLabel}</span>
+          </div>
+          <div class="avail-note">${n.availNote.split('.')[0]}.</div>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  list.innerHTML = html;
+  updateProgress();
+}
+
+render();
+</script>
+</body>
+</html>
